@@ -47,6 +47,7 @@ for (const [id, p] of Object.entries(KB.P)) {
   // 4. No direct medical advice or diagnosis
   checks++; if (ADVICE.test(all)) fail(id, `direct medicine instruction: "${all.match(ADVICE)[0]}"`);
   checks++; if (DIAGNOSE.test(all)) fail(id, `diagnosis or reassurance language: "${all.match(DIAGNOSE)[0]}"`);
+  if (['pm','icd','lhc','rhc','abl','tee','dccv','laac','ilr'].includes(id)) { checks++; if (!/racing/i.test(p.call)) fail(id, 'call text missing the racing-heartbeat line (David 12/15)'); checks++; if (/dizzy[^\n]*911/i.test(p.call) && /care team for new dizziness/i.test(p.call)) fail(id, 'dizziness is a 911 sign here, so it must not also be a call-your-care-team sign'); }
   for (const l of all.split('\n')) if (/fever/i.test(l)) { checks++; if (!/fever of 100\.4°F or higher/.test(l)) fail(id, `fever must be 100.4°F or higher (David 12/13): "${l.trim()}"`); }   // FEVER rule
   // 5. Catheter procedures carry a bleeding plan with a 911 line in "when to call"
   checks++;
